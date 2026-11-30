@@ -1,10 +1,18 @@
 import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {DemoPath} from '@demo/constants';
-import {TuiAddonDoc, type TuiRawLoaderContent} from '@taiga-ui/addon-doc';
+import {
+    TUI_DOC_ACTIONS,
+    TuiAddonDoc,
+    type TuiRawLoaderContent,
+} from '@taiga-ui/addon-doc';
 import {TuiLink, TuiNotification, TuiTitle} from '@taiga-ui/core';
 import {TuiTabs} from '@taiga-ui/kit';
 
+import {
+    PAGE_ACTIONS_CONTENT,
+    STACKBLITZ_URL,
+} from '../../stackblitz/components/starter-button/starter-button.component';
 import Example1 from './examples/1-use-maskito-basic-usage/Example.component';
 import Example2 from './examples/2-element-predicate/Example.component';
 
@@ -23,6 +31,16 @@ import Example2 from './examples/2-element-predicate/Example.component';
     templateUrl: './react-doc.template.html',
     styleUrl: './react-doc.style.less',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: STACKBLITZ_URL,
+            useValue: 'https://stackblitz.com/edit/maskito-react-starter?file=App.tsx',
+        },
+        {
+            provide: TUI_DOC_ACTIONS,
+            useValue: PAGE_ACTIONS_CONTENT,
+        },
+    ],
 })
 export default class ReactDocPageComponent {
     protected readonly coreConceptsOverviewDocPage = `/${DemoPath.CoreConceptsOverview}`;
