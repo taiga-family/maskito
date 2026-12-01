@@ -8,8 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
-      - uses: taiga-family/actions/setup-node@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
+      - uses: taiga-family/actions/setup-variables@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
+      - uses: taiga-family/actions/setup-node@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
       - run: npx nx run-many --target build --all --exclude=demo
       - run: npx nx run demo:build:typecheck
 
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7 # https://github.com/FirebaseExtended/action-hosting-deploy/issues/440
         if: env.IS_OWNER_MODE == 'true'
         with:
-          node-version: 24.22 # https://github.com/firebase/firebase-tools/issues/10726
+          node-version: 24.23 # https://github.com/firebase/firebase-tools/issues/10726
 
       - name: Deploy preview
         uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
