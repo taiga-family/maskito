@@ -12,7 +12,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.value }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
+      - uses: taiga-family/actions/setup-variables@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
       - id: matrix
         run: echo "value=$PR_JOBS_NAME" >> $GITHUB_OUTPUT
 
@@ -24,7 +24,7 @@ jobs:
       matrix:
         value: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
-      - uses: taiga-family/actions/wait-job@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
+      - uses: taiga-family/actions/wait-job@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           job: ${{ matrix.value }}
@@ -34,13 +34,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
-      - uses: taiga-family/actions/auto-approve-double@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
+      - uses: taiga-family/actions/setup-variables@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
+      - uses: taiga-family/actions/auto-approve-double@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
         if: env.IS_TAIGA_FAMILY_BOT_PR_AUTHOR == 'true'
         with:
           token1: ${{ secrets.GITHUB_TOKEN }}
           token2: ${{ secrets.TAIGA_FAMILY_APPROVE_BOT_PAT }}
-      - uses: taiga-family/actions/auto-merge@9683a0f31f8f8ee077e7c9d78238f0c0c7514a49 # v2.28.0
+      - uses: taiga-family/actions/auto-merge@e2765617ca469cceb0726accd43dd5ef1f20d077 # v2.29.0
         if: env.IS_TAIGA_FAMILY_BOT_PR_AUTHOR == 'true'
         with:
           token: ${{ secrets.TAIGA_FAMILY_BOT_PAT }}
