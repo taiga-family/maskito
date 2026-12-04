@@ -18,6 +18,7 @@ export function maskitoDate(params: MaskitoDateParams): Required<MaskitoOptions>
         min,
         max,
         step,
+        allowInvalidDate,
         separator: dateSeparator,
     } = maskitoWithDateDefaults(params);
 
@@ -52,6 +53,7 @@ export function maskitoDate(params: MaskitoDateParams): Required<MaskitoOptions>
             createMinMaxDatePostprocessor({
                 min,
                 max,
+                allowInvalidDate,
                 dateModeTemplate,
                 dateSeparator,
             }),
