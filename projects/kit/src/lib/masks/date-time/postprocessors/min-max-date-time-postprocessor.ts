@@ -9,6 +9,7 @@ import {
     segmentsToDate,
     toDateString,
 } from '../../../utils';
+import {clampDayToLastDayOfMonth} from '../../../utils/date/clamp-day-to-last-day-of-month';
 import {raiseSegmentValueToMin} from '../../../utils/date/raise-segment-value-to-min';
 import {parseTimeString} from '../../../utils/time';
 import {type MaskitoTimeParams} from '../../time';
@@ -26,10 +27,35 @@ export function createMinMaxDateTimePostprocessor({
     Pick<Required<MaskitoTimeParams>, 'mode' | 'separators'> & {
         dateModeTemplate: string;
     }): MaskitoPostprocessor {
-    return ({value, selection}) => {
+    const modeYearWidth = dateModeTemplate.replaceAll(/[^y]/g, '').length;
+    let lastValidatedValue = '';
+
+    return ({value, selection}, initialElementState) => {
         const [dateString, timeString] = splitDateTimeString(value, dateModeTemplate);
         const parsedDate = parseDateString(dateString, dateModeTemplate);
         const parsedTime = parseTimeString(timeString, timeMode);
+        const previousValue =
+            initialElementState.value === value && lastValidatedValue
+                ? lastValidatedValue
+                : initialElementState.value;
+
+        const isFullValuePaste =
+            initialElementState.value.length > 0 &&
+            initialElementState.selection[0] === 0 &&
+            initialElementState.selection[1] === initialElementState.value.length;
+
+        const [previousDateString = ''] = splitDateTimeString(
+            previousValue,
+            dateModeTemplate,
+        );
+
+        const previousParsedDate = previousDateString
+            ? parseDateString(previousDateString, dateModeTemplate)
+            : null;
+
+        const dateWithClampedDay = isFullValuePaste
+            ? parsedDate
+            : clampDayToLastDayOfMonth(parsedDate, previousParsedDate, modeYearWidth);
 
         if (
             !isDateTimeStringComplete(value, {
@@ -39,7 +65,10 @@ export function createMinMaxDateTimePostprocessor({
                 dateTimeSeparator,
             })
         ) {
-            const fixedDate = raiseSegmentValueToMin(parsedDate, dateModeTemplate);
+            const fixedDate = raiseSegmentValueToMin(
+                dateWithClampedDay,
+                dateModeTemplate,
+            );
 
             const {year, month, day} = isDateStringComplete(dateString, dateModeTemplate)
                 ? dateToSegments(clamp(segmentsToDate(fixedDate), min, max))
@@ -57,18 +86,20 @@ export function createMinMaxDateTimePostprocessor({
 
             const tail = value.slice(fixedValue.length);
 
+            lastValidatedValue = `${fixedValue}${tail}`;
+
             return {
                 selection,
-                value: `${fixedValue}${tail}`,
+                value: lastValidatedValue,
             };
         }
 
-        const date = segmentsToDate(parsedDate, parsedTime);
+        const date = segmentsToDate(dateWithClampedDay, parsedTime);
         const clampedDate = clamp(date, min, max);
         // trailing segment separators or meridiem characters
         const [trailingNonDigitCharacters = ''] = value.match(/\D+$/g) || [];
 
-        const validatedValue = `${toDateString(dateToSegments(clampedDate), {
+        lastValidatedValue = `${toDateString(dateToSegments(clampedDate), {
             dateMode: dateModeTemplate,
             dateTimeSeparator,
             timeMode,
@@ -77,7 +108,7 @@ export function createMinMaxDateTimePostprocessor({
 
         return {
             selection,
-            value: validatedValue,
+            value: lastValidatedValue,
         };
     };
 }
