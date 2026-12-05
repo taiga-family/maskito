@@ -19,12 +19,14 @@ export function createMinMaxDatePostprocessor({
     max,
     dateSeparator,
     rangeSeparator = '',
+    allowInvalidDate = false,
 }: {
     dateModeTemplate: string;
     min: Date;
     max: Date;
     rangeSeparator?: string;
     dateSeparator: string;
+    allowInvalidDate?: boolean;
 }): MaskitoPostprocessor {
     return ({value, selection}) => {
         const endsWithRangeSeparator = rangeSeparator && value.endsWith(rangeSeparator);
@@ -46,6 +48,16 @@ export function createMinMaxDatePostprocessor({
             }
 
             const date = segmentsToDate({year: LEAP_YEAR, ...parsedDate});
+
+            if (
+                allowInvalidDate &&
+                parsedDate.day &&
+                date.getDate() !== Number(parsedDate.day)
+            ) {
+                validatedValue += toDateString(parsedDate, {dateMode: dateModeTemplate});
+                continue;
+            }
+
             const clampedDate = clamp(date, min, max);
 
             validatedValue += toDateString(dateToSegments(clampedDate), {

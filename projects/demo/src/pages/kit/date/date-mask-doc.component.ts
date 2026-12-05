@@ -95,6 +95,7 @@ export default class DateMaskDocComponent implements Omit<
     public separator: string = this.separatorOptions[0];
     public min = new Date(this.minStr);
     public max = new Date(this.maxStr);
+    public allowInvalidDate = false;
     public maskitoOptions: MaskitoOptions = maskitoDate(this);
 
     protected updateDate(): void {
