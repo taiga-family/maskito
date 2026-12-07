@@ -128,4 +128,33 @@ describe('DateTime | Min & Max dates', () => {
             });
         });
     });
+
+    describe('Min with a 12-hour time format', () => {
+        const value = '01.01.2027, 01:23';
+
+        beforeEach(() => {
+            cy.visit(`/${DemoPath.DateTime}/API?dayPeriod$=1&min=2027-01-01T23:00`);
+            cy.get('#demo-content input')
+                .should('be.visible')
+                .first()
+                .focus()
+                .as('input');
+        });
+
+        it('keeps the typed time while the meridiem is missing', () => {
+            cy.get('@input')
+                .type(value)
+                .should('have.value', value)
+                .should('have.prop', 'selectionStart', value.length)
+                .should('have.prop', 'selectionEnd', value.length);
+        });
+
+        it('keeps the pasted time while the meridiem is missing', () => {
+            cy.get('@input')
+                .paste(value)
+                .should('have.value', value)
+                .should('have.prop', 'selectionStart', value.length)
+                .should('have.prop', 'selectionEnd', value.length);
+        });
+    });
 });
