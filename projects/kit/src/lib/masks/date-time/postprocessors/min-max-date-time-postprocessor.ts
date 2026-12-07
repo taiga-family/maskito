@@ -84,29 +84,34 @@ export function createMinMaxDateTimePostprocessor({
             };
         }
 
-        if (meridiem) {
-            const hours = Number(parsedTime.hours ?? 0) % 12;
+        const meridiemOffset = meridiem.toLowerCase() === pmSuffix ? 12 : 0;
+        const timeForComparison = meridiem
+            ? {
+                  ...parsedTime,
+                  hours: String((Number(parsedTime.hours ?? 0) % 12) + meridiemOffset),
+              }
+            : parsedTime;
 
-            parsedTime.hours = String(
-                meridiem.toLowerCase() === pmSuffix ? hours + 12 : hours,
-            );
-        }
-
-        const clampedDate = clamp(segmentsToDate(parsedDate, parsedTime), min, max);
+        const date = segmentsToDate(parsedDate, timeForComparison);
+        const clampedDate = clamp(date, min, max);
         const segments = dateToSegments(clampedDate);
-        let suffix = /\D+$/.exec(value)?.[0] ?? '';
 
-        if (meridiem) {
-            const hours = clampedDate.getHours();
-            const period = `${CHAR_NO_BREAK_SPACE}${dayPeriod[hours >= 12 ? 1 : 0]}`;
+        if (!meridiem) {
+            const suffix = /\D+$/.exec(value)?.[0] ?? '';
 
-            segments.hours = String(hours % 12 || 12).padStart(2, '0');
-            suffix = period.toLowerCase() === meridiem.toLowerCase() ? meridiem : period;
+            return {selection, value: `${toDateString(segments, format)}${suffix}`};
         }
 
-        return {
-            selection,
-            value: `${toDateString(segments, format)}${suffix}`,
+        const hours = clampedDate.getHours();
+        const period = `${CHAR_NO_BREAK_SPACE}${dayPeriod[hours >= 12 ? 1 : 0]}`;
+        const suffix =
+            period.toLowerCase() === meridiem.toLowerCase() ? meridiem : period;
+
+        const displaySegments = {
+            ...segments,
+            hours: String(hours % 12 || 12).padStart(2, '0'),
         };
+
+        return {selection, value: `${toDateString(displaySegments, format)}${suffix}`};
     };
 }
