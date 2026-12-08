@@ -98,7 +98,7 @@
         "@swc-node/register": "1.12.1",
         "@swc/core": "1.16.22",
         "@swc/helpers": "0.5.24",
-        "@taiga-ui/configs": "0.573.0",
+        "@taiga-ui/configs": "0.574.0",
         "@types/jest": "29.5.14",
         "@types/node": "24.19.2",
         "babel-jest": "29.7.0",
