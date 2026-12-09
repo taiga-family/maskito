@@ -18,6 +18,7 @@ describe('Placeholder | Date', () => {
         const tests = [
             // [Typed value, Masked value, caretIndex]
             ['1', '1d\u200E/mm\u200E/yyyy', 1],
+            ['1/', '01\u200E/mm\u200E/yyyy', '01\u200E/'.length],
             ['16', '16\u200E/mm\u200E/yyyy', '16'.length],
             ['160', '16\u200E/0m\u200E/yyyy', '16\u200E/0'.length],
             ['1605', '16\u200E/05\u200E/yyyy', '16\u200E/05'.length],
