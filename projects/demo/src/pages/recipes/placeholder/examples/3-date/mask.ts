@@ -1,11 +1,15 @@
 import type {MaskitoOptions} from '@maskito/core';
 import {maskitoDate, maskitoWithPlaceholder} from '@maskito/kit';
 
-export const PLACEHOLDER = 'dd/mm/yyyy';
+const mode = 'dd/mm/yyyy';
+const BIDI_SEPARATOR = '\u200E'; // RTL-friendly
+const separator = `${BIDI_SEPARATOR}/`;
+
+export const PLACEHOLDER = mode.replaceAll('/', separator);
 
 const dateOptions = maskitoDate({
-    mode: 'dd/mm/yyyy',
-    separator: '/',
+    mode,
+    separator,
 });
 
 const {
