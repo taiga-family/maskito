@@ -1,3 +1,23 @@
+## [5.7.0](https://github.com/taiga-family/maskito/compare/v5.6.1...v5.7.0) (2026-12-09)
+
+### 🚀 Features
+
+- **kit**: `Number` normalizes swapped decimal and thousands separators on paste
+  ([#3001](https://github.com/taiga-family/maskito/pull/3001))
+  [(3eab7c4)](https://github.com/taiga-family/maskito/commit/3eab7c4dfdc6a22b2ec0b10be599f647f4afd9bf)
+- **kit**: `Date` supports increment / decrement of date segment via `ArrowUp` / `ArrowDown`
+  ([#2957](https://github.com/taiga-family/maskito/pull/2957))
+  [(44eecec)](https://github.com/taiga-family/maskito/commit/44eecec3aaa50c1625b6728e8ccaef4297dd35d1)
+
+### 🐞 Bug Fixes
+
+- **kit**: `DateTime` with `[min]` property should respect 12-hour format
+  ([#3006](https://github.com/taiga-family/maskito/pull/3006))
+  [(5d1794f)](https://github.com/taiga-family/maskito/commit/5d1794f8d515774487a78b579615a96f3d5e47cc)
+- **kit**: preserve dates without a year in `Date` and `DateTime` helpers
+  ([#2979](https://github.com/taiga-family/maskito/pull/2979))
+  [(610f11f)](https://github.com/taiga-family/maskito/commit/610f11f9ffe9b28966590244bd580ee71beff4d4)
+
 ## [5.6.1](https://github.com/taiga-family/maskito/compare/v5.6.0...v5.6.1) (2026-10-28)
 
 ### 🐞 Bug Fixes
