@@ -9,6 +9,7 @@ import {
     segmentsToDate,
     toDateString,
 } from '../../../utils';
+import {clampDayToLastDayOfMonth} from '../../../utils/date/clamp-day-to-last-day-of-month';
 import {raiseSegmentValueToMin} from '../../../utils/date/raise-segment-value-to-min';
 import {parseTimeString} from '../../../utils/time';
 import {type MaskitoTimeParams} from '../../time';
@@ -26,10 +27,15 @@ export function createMinMaxDateTimePostprocessor({
     Pick<Required<MaskitoTimeParams>, 'mode' | 'separators'> & {
         dateModeTemplate: string;
     }): MaskitoPostprocessor {
+    const modeYearWidth = dateModeTemplate.replaceAll(/[^y]/g, '').length;
+
     return ({value, selection}) => {
         const [dateString, timeString] = splitDateTimeString(value, dateModeTemplate);
-        const parsedDate = parseDateString(dateString, dateModeTemplate);
         const parsedTime = parseTimeString(timeString, timeMode);
+        const dateWithClampedDay = clampDayToLastDayOfMonth(
+            parseDateString(dateString, dateModeTemplate),
+            modeYearWidth,
+        );
 
         if (
             !isDateTimeStringComplete(value, {
@@ -39,7 +45,10 @@ export function createMinMaxDateTimePostprocessor({
                 dateTimeSeparator,
             })
         ) {
-            const fixedDate = raiseSegmentValueToMin(parsedDate, dateModeTemplate);
+            const fixedDate = raiseSegmentValueToMin(
+                dateWithClampedDay,
+                dateModeTemplate,
+            );
 
             const {year, month, day} = isDateStringComplete(dateString, dateModeTemplate)
                 ? dateToSegments(clamp(segmentsToDate(fixedDate), min, max))
@@ -63,7 +72,7 @@ export function createMinMaxDateTimePostprocessor({
             };
         }
 
-        const date = segmentsToDate(parsedDate, parsedTime);
+        const date = segmentsToDate(dateWithClampedDay, parsedTime);
         const clampedDate = clamp(date, min, max);
         // trailing segment separators or meridiem characters
         const [trailingNonDigitCharacters = ''] = value.match(/\D+$/g) || [];
