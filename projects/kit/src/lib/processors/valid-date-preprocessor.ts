@@ -8,6 +8,12 @@ import {
 } from '../utils';
 import {skipNonDigitCharacters} from '../utils/skip-non-digit-characters';
 
+const BIDI_RE = /\p{Bidi_Control}/gu;
+
+function removeBIDI(value: string): string {
+    return value.replaceAll(BIDI_RE, '');
+}
+
 export function createValidDatePreprocessor({
     dateModeTemplate,
     dateSeparator,
@@ -20,7 +26,7 @@ export function createValidDatePreprocessor({
     return ({elementState, data}) => {
         const {value, selection} = elementState;
 
-        if (data === dateSeparator) {
+        if (data === dateSeparator || (data && data === removeBIDI(dateSeparator))) {
             if (selection[0] !== value.length) {
                 return {elementState, data: ''};
             }
@@ -50,7 +56,7 @@ export function createValidDatePreprocessor({
                           ],
                       }
                     : elementState,
-                data,
+                data: dateSeparator,
             };
         }
 
