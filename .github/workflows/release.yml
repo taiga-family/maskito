@@ -21,9 +21,9 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@5ab3f51e436de70f6a7c70e81c2412542e1ee99c # v2.31.0
-      - uses: taiga-family/actions/setup-node@5ab3f51e436de70f6a7c70e81c2412542e1ee99c # v2.31.0
-      - uses: taiga-family/actions/release-it@5ab3f51e436de70f6a7c70e81c2412542e1ee99c # v2.31.0
+      - uses: taiga-family/actions/setup-variables@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/setup-node@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/release-it@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
         id: release-it
         with:
           ref: ${{ github.ref }}
@@ -31,12 +31,12 @@ jobs:
           npmTrustedPublishing: true
           githubToken: ${{ secrets.TAIGA_FAMILY_BOT_PAT }}
 
-      - uses: taiga-family/actions/read-package-json@5ab3f51e436de70f6a7c70e81c2412542e1ee99c # v2.31.0
+      - uses: taiga-family/actions/read-package-json@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
         id: info
 
       - name: Announce to Telegram
         if: steps.release-it.outputs.released == 'true'
-        uses: taiga-family/actions/messenger-telegram-announce@5ab3f51e436de70f6a7c70e81c2412542e1ee99c # v2.31.0
+        uses: taiga-family/actions/messenger-telegram-announce@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
         with:
           chatId: ${{ secrets.TAIGA_TELEGRAM_CHAT_ID }}
           topicId: ${{ secrets.TAIGA_TELEGRAM_CHAT_THREAD_ID }}
