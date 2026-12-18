@@ -10,6 +10,7 @@ export function maskitoWithDateDefaults({
     separator,
     min,
     max = DEFAULT_MAX_DATE,
+    allowInvalidDate = false,
 }: MaskitoDateParams): Required<MaskitoDateParams> {
     const localeParams = locale ? getLocaleDateParams(locale) : null;
     const dateMode = mode ?? localeParams?.mode ?? 'dd/mm/yyyy';
@@ -23,5 +24,6 @@ export function maskitoWithDateDefaults({
             min ??
             (dateMode.includes('y') ? DEFAULT_MIN_DATE : segmentsToDate({year: '0'})),
         max,
+        allowInvalidDate,
     };
 }

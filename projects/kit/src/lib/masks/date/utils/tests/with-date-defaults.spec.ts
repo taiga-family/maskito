@@ -13,6 +13,7 @@ describe('withDateDefaults', () => {
                 separator: '.',
                 min: DEFAULT_MIN_DATE,
                 max: DEFAULT_MAX_DATE,
+                allowInvalidDate: false,
             });
         });
 
@@ -89,7 +90,15 @@ describe('withDateDefaults', () => {
         it('returns all required keys', () => {
             expect(
                 Object.keys(maskitoWithDateDefaults({mode: 'dd/mm/yyyy'})).sort(),
-            ).toEqual(['locale', 'max', 'min', 'mode', 'separator', 'step']);
+            ).toEqual([
+                'allowInvalidDate',
+                'locale',
+                'max',
+                'min',
+                'mode',
+                'separator',
+                'step',
+            ]);
         });
     });
 });
