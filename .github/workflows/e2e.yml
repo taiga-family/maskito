@@ -16,8 +16,8 @@ jobs:
         with:
           fetch-depth: 10
 
-      - uses: taiga-family/actions/setup-variables@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-node@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/setup-variables@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-node@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
       - run: npx tsc --project projects/demo-integrations/tsconfig.json
 
       - name: Mark demo-app directory for persist in cache
@@ -40,9 +40,9 @@ jobs:
     name: Kit / ${{ matrix.project }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-node@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-cypress@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/setup-variables@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-node@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-cypress@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
 
       - name: Download demo build from cache
         uses: actions/cache@2c8a9bd7457de244a408f35966fab2fb45fda9c8 # v6
@@ -66,9 +66,9 @@ jobs:
     name: Recipes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-node@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-cypress@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/setup-variables@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-node@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-cypress@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
 
       - name: Download demo build from cache
         uses: actions/cache@2c8a9bd7457de244a408f35966fab2fb45fda9c8 # v6
@@ -90,9 +90,9 @@ jobs:
     name: Others
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-node@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-cypress@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/setup-variables@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-node@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-cypress@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
 
       - name: Download demo build from cache
         uses: actions/cache@2c8a9bd7457de244a408f35966fab2fb45fda9c8 # v6
@@ -117,9 +117,9 @@ jobs:
     name: Component Testing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-node@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
-      - uses: taiga-family/actions/setup-cypress@e4f52143fff911cf8a3b3074e9ac5f320a2826c2 # v2.32.0
+      - uses: taiga-family/actions/setup-variables@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-node@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
+      - uses: taiga-family/actions/setup-cypress@6425bf6ff2294cf1e1c3ecfae6aa29a309b9c0bf # v2.33.0
 
       - name: Run Cypress tests
         run:
