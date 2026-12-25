@@ -27,10 +27,13 @@ export function createSwappedSeparatorsPreprocessor(
         const value = cleanValue.trim();
         const [sign = ''] = /^\D+/.exec(value) ?? [];
         const unsigned = value.slice(sign.length);
-        const separators = new Set(unsigned.match(/\D+/g));
+        const separators =
+            unsigned
+                .match(/\D+/g)
+                ?.map((separator) => (/\s/.test(separator) ? ' ' : separator)) ?? [];
 
         if (
-            separators.size !== 2 ||
+            new Set(separators).size !== 2 ||
             (sign && ![minusSign, ...minusPseudoSigns].includes(sign))
         ) {
             return {elementState, data};
