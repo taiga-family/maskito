@@ -83,6 +83,16 @@ describe('Number (maskitoTransform)', () => {
         expect(maskitoTransform('45 001 $', options)).toBe('45 001 $'); // next user interaction
     });
 
+    it('treats a regular space and a non-breaking space as grouping separators', () => {
+        const options = maskitoNumber({
+            decimalSeparator: '.',
+            thousandSeparator: ',',
+            maximumFractionDigits: 2,
+        });
+
+        expect(maskitoTransform('1 234\u00A0567', options)).toBe('1,234,567');
+    });
+
     describe('`thousandSeparator` is equal to the item from `decimalPseudoSeparators` with zero padding', () => {
         let options: MaskitoOptions = MASKITO_DEFAULT_OPTIONS;
 

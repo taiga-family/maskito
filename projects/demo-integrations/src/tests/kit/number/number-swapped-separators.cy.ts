@@ -43,6 +43,18 @@ describe('Number | Swapped separators', () => {
         cy.get('@input').paste('1.234,56').should('have.value', '1,234.56');
     });
 
+    it('keeps the fraction when a space follows the pasted decimal separator', () => {
+        openNumberPage('decimalSeparator=.&thousandSeparator=,&maximumFractionDigits=2');
+
+        cy.get('@input').paste('1 234, 56').should('have.value', '1,234.56');
+    });
+
+    it('keeps an integer when pasting with a regular space and a non-breaking space', () => {
+        openNumberPage('decimalSeparator=.&thousandSeparator=,&maximumFractionDigits=2');
+
+        cy.get('@input').paste('1 234\u00A0567').should('have.value', '1,234,567');
+    });
+
     it('ignores separators in affixes', () => {
         openNumberPage(`${DEFAULT_PARAMS}&prefix=v.&postfix=kg,net`);
 
