@@ -83,7 +83,7 @@ describe('Number (maskitoTransform)', () => {
         expect(maskitoTransform('45 001 $', options)).toBe('45 001 $'); // next user interaction
     });
 
-    it('treats a regular space and a non-breaking space as grouping separators on paste', () => {
+    it('treats a regular space and a non-breaking space as grouping separators', () => {
         const options = maskitoNumber({
             decimalSeparator: '.',
             thousandSeparator: ',',

@@ -30,7 +30,7 @@ export function createSwappedSeparatorsPreprocessor(
         const separators =
             unsigned
                 .match(/\D+/g)
-                ?.map((separator) => (/\s/.test(separator) ? ' ' : separator)) ?? [];
+                ?.map((separator) => separator.replaceAll(/\s/g, ' ')) ?? [];
 
         if (
             new Set(separators).size !== 2 ||
