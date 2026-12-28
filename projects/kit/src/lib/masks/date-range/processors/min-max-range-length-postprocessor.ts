@@ -133,7 +133,7 @@ function getLatestRange({
     isAllowed: (from: Date, to: Date) => boolean;
 }): [Date, Date] | null {
     const toDate = toDisplayedDate(max);
-    const estimate = appendDate(max, negate(minLength));
+    const estimate = appendDate(toDate, negate(minLength));
 
     for (let shift = MAX_CORRECTION_DAYS; shift >= -MAX_CORRECTION_DAYS; shift--) {
         const fromDate = toDisplayedDate(addDays(estimate, shift));

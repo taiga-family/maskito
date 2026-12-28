@@ -179,6 +179,21 @@ describe('maskitoDateRange | minLength near max', () => {
             );
         });
 
+        it('moves the start month back when max is in the middle of a month', () => {
+            const options = maskitoDateRange({
+                ...monthMode,
+                max: new Date(2017, 11, 15),
+                minLength: {day: 34},
+            });
+
+            expect(maskitoTransform(`12.2017${RANGE_SEP}12.2017`, options)).toBe(
+                `10.2017${RANGE_SEP}12.2017`,
+            );
+            expect(maskitoTransform(`10.2017${RANGE_SEP}12.2017`, options)).toBe(
+                `10.2017${RANGE_SEP}12.2017`,
+            );
+        });
+
         it('does not move the start month when the shown range would exceed maxLength', () => {
             const options = maskitoDateRange({
                 ...monthMode,
