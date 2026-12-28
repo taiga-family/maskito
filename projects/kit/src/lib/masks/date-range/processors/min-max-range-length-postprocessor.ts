@@ -58,22 +58,26 @@ export function createMinMaxRangeLengthPostprocessor({
 
               const minDistantToDate = appendDate(fromDate, minLength);
 
-              if (minLength && minDistantToDate > max) {
-                  const shiftedFromDate = appendDate(max, negate(minLength));
+              const shiftedFromDate =
+                  minLength && minDistantToDate > max
+                      ? getLatestFromDate(max, minLength)
+                      : null;
 
-                  // No range can fit between `min` and `max`: keep the value as it is
-                  return shiftedFromDate < min
-                      ? {value, selection}
-                      : {
-                            selection,
-                            value: [shiftedFromDate, max]
-                                .map((date) =>
-                                    toDateString(dateToSegments(date), {
-                                        dateMode: dateModeTemplate,
-                                    }),
-                                )
-                                .join(rangeSeparator),
-                        };
+              if (
+                  shiftedFromDate &&
+                  shiftedFromDate >= toCalendarDay(min) &&
+                  (isEmpty(maxLength) || appendDate(shiftedFromDate, maxLength) >= max)
+              ) {
+                  return {
+                      selection,
+                      value: [shiftedFromDate, max]
+                          .map((date) =>
+                              toDateString(dateToSegments(date), {
+                                  dateMode: dateModeTemplate,
+                              }),
+                          )
+                          .join(rangeSeparator),
+                  };
               }
 
               const maxDistantToDate = isEmpty(maxLength)
@@ -97,6 +101,59 @@ export function createMinMaxRangeLengthPostprocessor({
                       }),
               };
           };
+}
+
+/**
+ * Month lengths make `appendDate` differ by up to 3 days between directions
+ * (e.g. around 29 February), so a few steps are enough to correct the estimate.
+ */
+const MAX_CORRECTION_DAYS = 4;
+
+/**
+ * The latest start date whose range still meets `minLength` and ends by `max`,
+ * or `null` if it cannot be found.
+ */
+function getLatestFromDate(
+    max: Date,
+    minLength: Partial<MaskitoDateSegments<number>>,
+): Date | null {
+    const meetsMinLength = (from: Date): boolean => appendDate(from, minLength) <= max;
+    let fromDate = appendDate(max, negate(minLength));
+
+    // `appendDate` reads years below 100 as 19xx: do not trust such an estimate
+    if (fromDate > max) {
+        return null;
+    }
+
+    for (let i = 0; i < MAX_CORRECTION_DAYS && !meetsMinLength(fromDate); i++) {
+        fromDate = addDays(fromDate, -1);
+    }
+
+    for (
+        let i = 0;
+        i < MAX_CORRECTION_DAYS && meetsMinLength(addDays(fromDate, 1));
+        i++
+    ) {
+        fromDate = addDays(fromDate, 1);
+    }
+
+    return meetsMinLength(fromDate) ? fromDate : null;
+}
+
+function addDays(date: Date, days: number): Date {
+    const result = new Date(date);
+
+    result.setDate(result.getDate() + days);
+
+    return result;
+}
+
+function toCalendarDay(date: Date): Date {
+    const result = new Date(date);
+
+    result.setHours(0, 0, 0, 0);
+
+    return result;
 }
 
 function negate({
