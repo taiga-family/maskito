@@ -1,6 +1,6 @@
 import type {MaskitoPostprocessor} from '@maskito/core';
 
-import {DEFAULT_MAX_DATE} from '../../../constants';
+import {DEFAULT_MAX_DATE, DEFAULT_MIN_DATE} from '../../../constants';
 import type {MaskitoDateSegments} from '../../../types';
 import {
     appendDate,
@@ -20,10 +20,12 @@ export function createMinMaxRangeLengthPostprocessor({
     rangeSeparator,
     minLength,
     maxLength,
+    min = DEFAULT_MIN_DATE,
     max = DEFAULT_MAX_DATE,
 }: {
     dateModeTemplate: string;
     rangeSeparator: string;
+    min?: Date;
     max?: Date;
     minLength?: Partial<MaskitoDateSegments<number>>;
     maxLength?: Partial<MaskitoDateSegments<number>>;
@@ -56,6 +58,24 @@ export function createMinMaxRangeLengthPostprocessor({
 
               const minDistantToDate = appendDate(fromDate, minLength);
 
+              if (minLength && minDistantToDate > max) {
+                  const shiftedFromDate = appendDate(max, negate(minLength));
+
+                  // No range can fit between `min` and `max`: keep the value as it is
+                  return shiftedFromDate < min
+                      ? {value, selection}
+                      : {
+                            selection,
+                            value: [shiftedFromDate, max]
+                                .map((date) =>
+                                    toDateString(dateToSegments(date), {
+                                        dateMode: dateModeTemplate,
+                                    }),
+                                )
+                                .join(rangeSeparator),
+                        };
+              }
+
               const maxDistantToDate = isEmpty(maxLength)
                   ? max
                   : appendDate(fromDate, maxLength);
@@ -77,4 +97,12 @@ export function createMinMaxRangeLengthPostprocessor({
                       }),
               };
           };
+}
+
+function negate({
+    day = 0,
+    month = 0,
+    year = 0,
+}: Partial<MaskitoDateSegments<number>>): Partial<MaskitoDateSegments<number>> {
+    return {day: -day, month: -month, year: -year};
 }

@@ -1,0 +1,67 @@
+import {describe, expect, it} from '@jest/globals';
+import {maskitoTransform} from '@maskito/core';
+import {maskitoDateRange} from '@maskito/kit';
+
+import {CHAR_EN_DASH, CHAR_NO_BREAK_SPACE} from '../../../constants';
+
+const RANGE_SEP = `${CHAR_NO_BREAK_SPACE}${CHAR_EN_DASH}${CHAR_NO_BREAK_SPACE}`;
+
+describe('maskitoDateRange | minLength near max', () => {
+    const options = maskitoDateRange({
+        mode: 'dd/mm/yyyy',
+        dateSeparator: '.',
+        max: new Date(2017, 11, 11),
+        minLength: {day: 3},
+    });
+
+    it('moves the start date back when the range cannot reach minLength before max', () => {
+        expect(maskitoTransform(`10.12.2017${RANGE_SEP}11.12.2017`, options)).toBe(
+            `09.12.2017${RANGE_SEP}11.12.2017`,
+        );
+    });
+
+    it('keeps the end date at max when it is typed past max', () => {
+        expect(maskitoTransform(`10.12.2017${RANGE_SEP}15.12.2017`, options)).toBe(
+            `09.12.2017${RANGE_SEP}11.12.2017`,
+        );
+    });
+
+    it('keeps a valid range that ends at max', () => {
+        expect(maskitoTransform(`09.12.2017${RANGE_SEP}11.12.2017`, options)).toBe(
+            `09.12.2017${RANGE_SEP}11.12.2017`,
+        );
+    });
+
+    it('still extends the end date when minLength fits before max', () => {
+        expect(maskitoTransform(`01.12.2017${RANGE_SEP}01.12.2017`, options)).toBe(
+            `01.12.2017${RANGE_SEP}03.12.2017`,
+        );
+    });
+
+    it('moves the start date back by months', () => {
+        const monthOptions = maskitoDateRange({
+            mode: 'dd/mm/yyyy',
+            dateSeparator: '.',
+            max: new Date(2017, 11, 11),
+            minLength: {month: 1},
+        });
+
+        expect(maskitoTransform(`01.12.2017${RANGE_SEP}11.12.2017`, monthOptions)).toBe(
+            `12.11.2017${RANGE_SEP}11.12.2017`,
+        );
+    });
+
+    it('does not move the start date before min', () => {
+        const narrowOptions = maskitoDateRange({
+            mode: 'dd/mm/yyyy',
+            dateSeparator: '.',
+            min: new Date(2017, 11, 10),
+            max: new Date(2017, 11, 11),
+            minLength: {day: 3},
+        });
+
+        expect(maskitoTransform(`10.12.2017${RANGE_SEP}11.12.2017`, narrowOptions)).toBe(
+            `10.12.2017${RANGE_SEP}11.12.2017`,
+        );
+    });
+});
