@@ -106,7 +106,7 @@ describe('maskitoDateRange | minLength near max', () => {
         );
     });
 
-    it('keeps both dates within min and max for years below 100', () => {
+    it('moves the start date back for years below 100', () => {
         const max = new Date(2017, 11, 11);
 
         max.setFullYear(50);
@@ -119,7 +119,48 @@ describe('maskitoDateRange | minLength near max', () => {
         });
 
         expect(maskitoTransform(`10.12.0050${RANGE_SEP}11.12.0050`, options)).toBe(
-            `10.12.0050${RANGE_SEP}11.12.0050`,
+            `09.12.0050${RANGE_SEP}11.12.0050`,
+        );
+    });
+
+    it('ignores the time of max when checking maxLength', () => {
+        const options = maskitoDateRange({
+            mode: 'dd/mm/yyyy',
+            dateSeparator: '.',
+            max: new Date(2017, 11, 11, 15),
+            minLength: {day: 3},
+            maxLength: {day: 3},
+        });
+
+        expect(maskitoTransform(`10.12.2017${RANGE_SEP}11.12.2017`, options)).toBe(
+            `09.12.2017${RANGE_SEP}11.12.2017`,
+        );
+    });
+
+    it('finds the latest start date near a month end', () => {
+        const options = maskitoDateRange({
+            mode: 'dd/mm/yyyy',
+            dateSeparator: '.',
+            max: new Date(2023, 1, 24),
+            minLength: {month: 1},
+        });
+
+        expect(maskitoTransform(`20.02.2023${RANGE_SEP}24.02.2023`, options)).toBe(
+            `28.01.2023${RANGE_SEP}24.02.2023`,
+        );
+    });
+
+    it('finds a start date near a month end that still meets min', () => {
+        const options = maskitoDateRange({
+            mode: 'dd/mm/yyyy',
+            dateSeparator: '.',
+            min: new Date(2023, 0, 28),
+            max: new Date(2023, 1, 24),
+            minLength: {month: 1},
+        });
+
+        expect(maskitoTransform(`20.02.2023${RANGE_SEP}24.02.2023`, options)).toBe(
+            `28.01.2023${RANGE_SEP}24.02.2023`,
         );
     });
 });

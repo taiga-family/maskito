@@ -60,14 +60,17 @@ export function createMinMaxRangeLengthPostprocessor({
 
               const shiftedFromDate =
                   minLength && minDistantToDate > max
-                      ? getLatestFromDate(max, minLength)
+                      ? getLatestFromDate(
+                            max,
+                            minLength,
+                            (from) =>
+                                from >= toCalendarDay(min) &&
+                                (isEmpty(maxLength) ||
+                                    appendDate(from, maxLength) >= toCalendarDay(max)),
+                        )
                       : null;
 
-              if (
-                  shiftedFromDate &&
-                  shiftedFromDate >= toCalendarDay(min) &&
-                  (isEmpty(maxLength) || appendDate(shiftedFromDate, maxLength) >= max)
-              ) {
+              if (shiftedFromDate) {
                   return {
                       selection,
                       value: [shiftedFromDate, max]
@@ -105,39 +108,35 @@ export function createMinMaxRangeLengthPostprocessor({
 
 /**
  * Month lengths make `appendDate` differ by up to 3 days between directions
- * (e.g. around 29 February), so a few steps are enough to correct the estimate.
+ * (e.g. around month ends), and it is not monotonic there,
+ * so every day this close to the estimate is checked.
  */
 const MAX_CORRECTION_DAYS = 4;
 
 /**
- * The latest start date whose range still meets `minLength` and ends by `max`,
- * or `null` if it cannot be found.
+ * The latest start date whose range meets `minLength`, ends by `max`
+ * and passes `isAllowed`, or `null` if there is none.
  */
 function getLatestFromDate(
     max: Date,
     minLength: Partial<MaskitoDateSegments<number>>,
+    isAllowed: (from: Date) => boolean,
 ): Date | null {
-    const meetsMinLength = (from: Date): boolean => appendDate(from, minLength) <= max;
-    let fromDate = appendDate(max, negate(minLength));
+    const estimate = appendDate(max, negate(minLength));
 
-    // `appendDate` reads years below 100 as 19xx: do not trust such an estimate
-    if (fromDate > max) {
-        return null;
+    for (let shift = MAX_CORRECTION_DAYS; shift >= -MAX_CORRECTION_DAYS; shift--) {
+        const fromDate = addDays(estimate, shift);
+
+        if (
+            fromDate <= max &&
+            appendDate(fromDate, minLength) <= max &&
+            isAllowed(fromDate)
+        ) {
+            return fromDate;
+        }
     }
 
-    for (let i = 0; i < MAX_CORRECTION_DAYS && !meetsMinLength(fromDate); i++) {
-        fromDate = addDays(fromDate, -1);
-    }
-
-    for (
-        let i = 0;
-        i < MAX_CORRECTION_DAYS && meetsMinLength(addDays(fromDate, 1));
-        i++
-    ) {
-        fromDate = addDays(fromDate, 1);
-    }
-
-    return meetsMinLength(fromDate) ? fromDate : null;
+    return null;
 }
 
 function addDays(date: Date, days: number): Date {

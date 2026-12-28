@@ -57,7 +57,12 @@ export function appendDate(
             ? days + 1 // add one day when moving days, or months, or years backward
             : days - 1; // "from"-day is included in the range
 
-    return new Date(years, months, days);
+    const result = new Date(years, months, days);
+
+    // `new Date()` reads years 0–99 as 1900–1999
+    result.setFullYear(years, months, days);
+
+    return result;
 }
 
 function getMonthDaysCount(month: number, isLeapYear: boolean): number {
