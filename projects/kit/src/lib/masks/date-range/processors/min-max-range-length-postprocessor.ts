@@ -57,29 +57,32 @@ export function createMinMaxRangeLengthPostprocessor({
               }
 
               const minDistantToDate = appendDate(fromDate, minLength);
+              const toDisplayString = (date: Date): string =>
+                  toDateString(dateToSegments(date), {dateMode: dateModeTemplate});
 
-              const shiftedFromDate =
+              const shiftedRange =
                   minLength && minDistantToDate > max
-                      ? getLatestFromDate(
+                      ? getLatestRange({
                             max,
                             minLength,
-                            (from) =>
+                            // A mode without some segments (e.g. `mm/yyyy`) shows another date
+                            toDisplayedDate: (date) =>
+                                segmentsToDate(
+                                    parseDateString(
+                                        toDisplayString(date),
+                                        dateModeTemplate,
+                                    ),
+                                ),
+                            isAllowed: (from, to) =>
                                 from >= toCalendarDay(min) &&
-                                (isEmpty(maxLength) ||
-                                    appendDate(from, maxLength) >= toCalendarDay(max)),
-                        )
+                                (isEmpty(maxLength) || appendDate(from, maxLength) >= to),
+                        })
                       : null;
 
-              if (shiftedFromDate) {
+              if (shiftedRange) {
                   return {
                       selection,
-                      value: [shiftedFromDate, max]
-                          .map((date) =>
-                              toDateString(dateToSegments(date), {
-                                  dateMode: dateModeTemplate,
-                              }),
-                          )
-                          .join(rangeSeparator),
+                      value: shiftedRange.map(toDisplayString).join(rangeSeparator),
                   };
               }
 
@@ -114,25 +117,33 @@ export function createMinMaxRangeLengthPostprocessor({
 const MAX_CORRECTION_DAYS = 4;
 
 /**
- * The latest start date whose range meets `minLength`, ends by `max`
+ * The range with the latest start date that ends at `max`, meets `minLength`
  * and passes `isAllowed`, or `null` if there is none.
+ * Both dates are checked as they will be displayed.
  */
-function getLatestFromDate(
-    max: Date,
-    minLength: Partial<MaskitoDateSegments<number>>,
-    isAllowed: (from: Date) => boolean,
-): Date | null {
+function getLatestRange({
+    max,
+    minLength,
+    toDisplayedDate,
+    isAllowed,
+}: {
+    max: Date;
+    minLength: Partial<MaskitoDateSegments<number>>;
+    toDisplayedDate: (date: Date) => Date;
+    isAllowed: (from: Date, to: Date) => boolean;
+}): [Date, Date] | null {
+    const toDate = toDisplayedDate(max);
     const estimate = appendDate(max, negate(minLength));
 
     for (let shift = MAX_CORRECTION_DAYS; shift >= -MAX_CORRECTION_DAYS; shift--) {
-        const fromDate = addDays(estimate, shift);
+        const fromDate = toDisplayedDate(addDays(estimate, shift));
 
         if (
-            fromDate <= max &&
-            appendDate(fromDate, minLength) <= max &&
-            isAllowed(fromDate)
+            fromDate <= toDate &&
+            appendDate(fromDate, minLength) <= toDate &&
+            isAllowed(fromDate, toDate)
         ) {
-            return fromDate;
+            return [fromDate, toDate];
         }
     }
 

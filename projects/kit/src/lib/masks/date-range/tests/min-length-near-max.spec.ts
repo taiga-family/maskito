@@ -163,4 +163,46 @@ describe('maskitoDateRange | minLength near max', () => {
             `28.01.2023${RANGE_SEP}24.02.2023`,
         );
     });
+
+    describe('mode without days (mm/yyyy)', () => {
+        const monthMode = {mode: 'mm/yyyy', dateSeparator: '.'} as const;
+
+        it('moves the start month back', () => {
+            const options = maskitoDateRange({
+                ...monthMode,
+                max: new Date(2017, 11, 1),
+                minLength: {month: 2},
+            });
+
+            expect(maskitoTransform(`12.2017${RANGE_SEP}12.2017`, options)).toBe(
+                `10.2017${RANGE_SEP}12.2017`,
+            );
+        });
+
+        it('does not move the start month when the shown range would exceed maxLength', () => {
+            const options = maskitoDateRange({
+                ...monthMode,
+                max: new Date(2017, 11, 1),
+                minLength: {month: 1},
+                maxLength: {month: 1},
+            });
+
+            expect(maskitoTransform(`12.2017${RANGE_SEP}12.2017`, options)).toBe(
+                `12.2017${RANGE_SEP}12.2017`,
+            );
+        });
+
+        it('does not move the start month when the shown date would be before min', () => {
+            const options = maskitoDateRange({
+                ...monthMode,
+                min: new Date(2017, 10, 2),
+                max: new Date(2017, 11, 1),
+                minLength: {month: 1},
+            });
+
+            expect(maskitoTransform(`12.2017${RANGE_SEP}12.2017`, options)).toBe(
+                `12.2017${RANGE_SEP}12.2017`,
+            );
+        });
+    });
 });
