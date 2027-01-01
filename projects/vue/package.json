@@ -46,7 +46,7 @@
     "sideEffects": false,
     "devDependencies": {
         "@vue/test-utils": "2.6.0",
-        "vue": "3.5.47"
+        "vue": "3.5.48"
     },
     "peerDependencies": {
         "@maskito/core": "^5.7.0",
