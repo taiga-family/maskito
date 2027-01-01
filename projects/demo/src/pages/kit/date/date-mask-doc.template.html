@@ -186,6 +186,30 @@
                 </p>
             </tr>
             <tr
+                name="[allowInvalidDate]"
+                tuiDocAPIItem
+                type="boolean"
+                [(value)]="allowInvalidDate"
+                (valueChange)="updateOptions()"
+            >
+                Keeps impossible calendar dates such as February 29 in a non-leap year. Valid dates still respect
+                <code>min</code>
+                and
+                <code>max</code>
+                .
+
+                <p>
+                    Validate the masked string before passing it to
+                    <code>maskitoParseDate</code>
+                    , which can normalize impossible dates.
+                </p>
+
+                <p class="tui-space_bottom-0">
+                    <strong>Default:</strong>
+                    <code>false</code>
+                </p>
+            </tr>
+            <tr
                 name="[step]"
                 tuiDocAPIItem
                 type="number"
