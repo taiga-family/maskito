@@ -272,4 +272,28 @@ describe('appendDate', () => {
         expect(result.getMonth()).toBe(2);
         expect(result.getDate()).toBe(30);
     });
+
+    it('keeps years below 100, if {day: 3} was passed', () => {
+        const date = new Date(2000, 11, 10);
+
+        date.setFullYear(50);
+
+        const result = appendDate(date, {day: 3});
+
+        expect(result.getFullYear()).toBe(50);
+        expect(result.getMonth()).toBe(11);
+        expect(result.getDate()).toBe(12);
+    });
+
+    it('keeps years below 100 across a year boundary, if {day: -3} was passed', () => {
+        const date = new Date(2000, 0, 2);
+
+        date.setFullYear(50);
+
+        const result = appendDate(date, {day: -3});
+
+        expect(result.getFullYear()).toBe(49);
+        expect(result.getMonth()).toBe(11);
+        expect(result.getDate()).toBe(31);
+    });
 });

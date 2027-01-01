@@ -95,6 +95,7 @@ export function maskitoDateRange(
             }),
             createMinMaxRangeLengthPostprocessor({
                 ...params,
+                min,
                 max,
                 dateModeTemplate,
                 rangeSeparator,
