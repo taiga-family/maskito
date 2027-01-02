@@ -1,6 +1,6 @@
 {
     "name": "@maskito/vue",
-    "version": "5.6.1",
+    "version": "5.7.0",
     "description": "The Vue-specific Maskito's library",
     "keywords": [
         "input",
@@ -45,11 +45,11 @@
     ],
     "sideEffects": false,
     "devDependencies": {
-        "@vue/test-utils": "2.5.1",
-        "vue": "3.5.44"
+        "@vue/test-utils": "2.6.0",
+        "vue": "3.5.48"
     },
     "peerDependencies": {
-        "@maskito/core": "^5.6.1",
+        "@maskito/core": "^5.7.0",
         "vue": ">=3.0.0"
     },
     "publishConfig": {

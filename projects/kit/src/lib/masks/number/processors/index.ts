@@ -10,5 +10,6 @@ export * from './not-empty-integer-part-preprocessor';
 export * from './number-prefix-postprocessor';
 export * from './pseudo-character-preprocessor';
 export * from './repeated-decimal-separator-preprocessor';
+export * from './swapped-separators-preprocessor';
 export * from './thousand-separator-postprocessor';
 export * from './zero-precision-preprocessor';

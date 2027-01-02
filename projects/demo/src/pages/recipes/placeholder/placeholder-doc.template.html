@@ -85,13 +85,68 @@
             [description]="dateExampleDescription"
         >
             <ng-template #dateExampleDescription>
-                This last example demonstrates how to integrate
-                <code>maskitoWithPlaceholder</code>
-                with any built-in mask from
-                <code>&#64;maskito/kit</code>
-                .
+                <p class="tui-space_top-0">
+                    This example demonstrates how to integrate
+                    <code>maskitoWithPlaceholder</code>
+                    with a built-in mask from
+                    <code>&#64;maskito/kit</code>
+                    .
+                </p>
+                <p>
+                    If your application needs to display dates correctly in right-to-left (RTL) layouts, prepend the
+                    <strong>invisible</strong>
+                    left-to-right mark
+                    <code>\u200E</code>
+                    to your chosen date separator to keep the segments from shifting while typing. Use the resulting
+                    separator in both the date mask and the placeholder.
+                </p>
+                <p>
+                    The
+                    <a
+                        href="https://cldr.unicode.org/translation/date-time/date-time-patterns"
+                        rel="noreferrer"
+                        target="_blank"
+                        tuiLink
+                    >
+                        Unicode CLDR date/time pattern guide
+                    </a>
+                    notes that directionality marks are
+                    <q style="font-style: italic">
+                        most commonly needed in short (numeric) dates, usually before separators such as
+                        <code>/</code>
+                        or
+                        <code>-</code>
+                    </q>
+                    .
+                </p>
             </ng-template>
             <placeholder-doc-example-3 />
+        </tui-doc-example>
+
+        <tui-doc-example
+            heading="Filler"
+            [content]="fillerExample4"
+            [description]="fillerExampleDescription"
+        >
+            <ng-template #fillerExampleDescription>
+                Using
+                <code>transition: display 999999s allow-discrete</code>
+                CSS on
+                <code>input::placeholder</code>
+                and a custom Maskito plugin to keep placeholder in the input as you type.
+                <b>Note:</b>
+                this is currently
+                <a
+                    href="https://web-platform-dx.github.io/web-features-explorer/features/display-animation"
+                    rel="noreferrer"
+                    target="_blank"
+                    tuiLink
+                >
+                    broken in Firefox
+                </a>
+                .
+            </ng-template>
+            <placeholder-doc-example-4 />
         </tui-doc-example>
     </ng-template>
 </tui-doc-page>

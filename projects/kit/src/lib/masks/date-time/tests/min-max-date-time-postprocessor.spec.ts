@@ -14,6 +14,7 @@ describe('createMinMaxDateTimePostprocessor', () => {
             dateModeTemplate: 'yyyy/mm/dd',
             mode: 'HH:MM',
             separators: [':'],
+            dayPeriod: ['', ''],
             min: DEFAULT_MIN_DATE,
             max: DEFAULT_MAX_DATE,
             dateTimeSeparator: ', ',

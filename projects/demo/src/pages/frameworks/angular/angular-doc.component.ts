@@ -2,9 +2,17 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {DemoPath} from '@demo/constants';
 import {MaskitoDirective} from '@maskito/angular';
-import {TuiAddonDoc, type TuiRawLoaderContent} from '@taiga-ui/addon-doc';
+import {
+    TUI_DOC_ACTIONS,
+    TuiAddonDoc,
+    type TuiRawLoaderContent,
+} from '@taiga-ui/addon-doc';
 import {TuiLink, TuiNotification, TuiTitle} from '@taiga-ui/core';
 
+import {
+    PAGE_ACTIONS_CONTENT,
+    STACKBLITZ_URL,
+} from '../../stackblitz/components/starter-button/starter-button.component';
 import Example1 from './examples/1-nested/component';
 import Example2 from './examples/2-nested/component';
 import Example3 from './examples/3-pattern/component';
@@ -32,6 +40,17 @@ import Example7 from './examples/7-cva-auto-transform';
     ],
     templateUrl: './angular-doc.template.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: STACKBLITZ_URL,
+            useValue:
+                'https://stackblitz.com/edit/maskito-angular-starter?file=src%2Fmain.ts',
+        },
+        {
+            provide: TUI_DOC_ACTIONS,
+            useValue: PAGE_ACTIONS_CONTENT,
+        },
+    ],
 })
 export default class AngularDocPageComponent {
     protected readonly coreConceptsOverviewDocPage = `/${DemoPath.CoreConceptsOverview}`;

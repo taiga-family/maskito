@@ -21,6 +21,7 @@ import {
     createNumberPrefixPostprocessor,
     createPseudoCharactersPreprocessor,
     createRepeatedDecimalSeparatorPreprocessor,
+    createSwappedSeparatorsPreprocessor,
     createThousandSeparatorPostprocessor,
     createZeroPrecisionPreprocessor,
     emptyPostprocessor,
@@ -35,6 +36,7 @@ export function maskitoNumber(options?: MaskitoNumberParams): Required<MaskitoOp
         preprocessors: [
             createFullWidthToHalfWidthPreprocessor(),
             createInitializationOnlyPreprocessor(params),
+            createSwappedSeparatorsPreprocessor(params),
             createAffixesFilterPreprocessor(params),
             createPseudoCharactersPreprocessor({
                 ...params,

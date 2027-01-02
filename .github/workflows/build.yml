@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@9a6df142c71fc7ea736e993d344b0e99338370cf # v2.25.0
-      - uses: taiga-family/actions/setup-node@9a6df142c71fc7ea736e993d344b0e99338370cf # v2.25.0
+      - uses: taiga-family/actions/setup-variables@8eeff638de3d7d4e6e4ffb53330d2f9c0c23c2b5 # v2.34.0
+      - uses: taiga-family/actions/setup-node@8eeff638de3d7d4e6e4ffb53330d2f9c0c23c2b5 # v2.34.0
       - run: npx nx run-many --target build --all --exclude=demo
 
   build-demo:
@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiga-family/actions/setup-variables@9a6df142c71fc7ea736e993d344b0e99338370cf # v2.25.0
-      - uses: taiga-family/actions/setup-node@9a6df142c71fc7ea736e993d344b0e99338370cf # v2.25.0
+      - uses: taiga-family/actions/setup-variables@8eeff638de3d7d4e6e4ffb53330d2f9c0c23c2b5 # v2.34.0
+      - uses: taiga-family/actions/setup-node@8eeff638de3d7d4e6e4ffb53330d2f9c0c23c2b5 # v2.34.0
       - run: npx nx build-gh-pages
 
 concurrency:
