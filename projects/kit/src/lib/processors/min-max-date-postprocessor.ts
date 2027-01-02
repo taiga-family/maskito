@@ -9,6 +9,7 @@ import {
     segmentsToDate,
     toDateString,
 } from '../utils';
+import {clampDayToLastDayOfMonth} from '../utils/date/clamp-day-to-last-day-of-month';
 import {raiseSegmentValueToMin} from '../utils/date/raise-segment-value-to-min';
 
 const LEAP_YEAR = '1972';
@@ -26,6 +27,8 @@ export function createMinMaxDatePostprocessor({
     rangeSeparator?: string;
     dateSeparator: string;
 }): MaskitoPostprocessor {
+    const modeYearWidth = dateModeTemplate.replaceAll(/[^y]/g, '').length;
+
     return ({value, selection}) => {
         const endsWithRangeSeparator = rangeSeparator && value.endsWith(rangeSeparator);
         const dateStrings = parseDateRangeString(value, dateModeTemplate, rangeSeparator);
@@ -34,10 +37,17 @@ export function createMinMaxDatePostprocessor({
         for (const dateString of dateStrings) {
             validatedValue += validatedValue ? rangeSeparator : '';
 
-            const parsedDate = parseDateString(dateString, dateModeTemplate);
+            const dateWithClampedDay = clampDayToLastDayOfMonth(
+                parseDateString(dateString, dateModeTemplate),
+                modeYearWidth,
+            );
 
             if (!isDateStringComplete(dateString, dateModeTemplate)) {
-                const fixedDate = raiseSegmentValueToMin(parsedDate, dateModeTemplate);
+                const fixedDate = raiseSegmentValueToMin(
+                    dateWithClampedDay,
+                    dateModeTemplate,
+                );
+
                 const fixedValue = toDateString(fixedDate, {dateMode: dateModeTemplate});
                 const tail = dateString.endsWith(dateSeparator) ? dateSeparator : '';
 
@@ -45,7 +55,7 @@ export function createMinMaxDatePostprocessor({
                 continue;
             }
 
-            const date = segmentsToDate({year: LEAP_YEAR, ...parsedDate});
+            const date = segmentsToDate({year: LEAP_YEAR, ...dateWithClampedDay});
             const clampedDate = clamp(date, min, max);
 
             validatedValue += toDateString(dateToSegments(clampedDate), {

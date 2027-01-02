@@ -13,6 +13,7 @@ import {
     segmentsToDate,
     toDateString,
 } from '../../../utils';
+import {clampDayToLastDayOfMonth} from '../../../utils/date/clamp-day-to-last-day-of-month';
 import {raiseSegmentValueToMin} from '../../../utils/date/raise-segment-value-to-min';
 import {
     createDayPeriodMatchers,
@@ -47,20 +48,28 @@ export function createMinMaxDateTimePostprocessor({
         : null;
 
     const pmSuffix = `${CHAR_NO_BREAK_SPACE}${dayPeriod[1].toLowerCase()}`;
+    const modeYearWidth = dateModeTemplate.replaceAll(/[^y]/g, '').length;
 
     return ({value, selection}) => {
         const [dateString, timeString] = splitDateTimeString(value, dateModeTemplate);
         const [meridiem = ''] =
             (fullDayPeriodRE && timeString.match(fullDayPeriodRE)) ?? [];
 
-        const parsedDate = parseDateString(dateString, dateModeTemplate);
+        const dateWithClampedDay = clampDayToLastDayOfMonth(
+            parseDateString(dateString, dateModeTemplate),
+            modeYearWidth,
+        );
+
         const parsedTime = parseTimeString(
             timeString.slice(0, timeString.length - meridiem.length),
             timeMode,
         );
 
         if ((fullDayPeriodRE && !meridiem) || !isDateTimeStringComplete(value, format)) {
-            const fixedDate = raiseSegmentValueToMin(parsedDate, dateModeTemplate);
+            const fixedDate = raiseSegmentValueToMin(
+                dateWithClampedDay,
+                dateModeTemplate,
+            );
 
             const {year, month, day} = isDateStringComplete(dateString, dateModeTemplate)
                 ? dateToSegments(clamp(segmentsToDate(fixedDate), min, max))
@@ -92,7 +101,7 @@ export function createMinMaxDateTimePostprocessor({
               }
             : parsedTime;
 
-        const date = segmentsToDate(parsedDate, timeForComparison);
+        const date = segmentsToDate(dateWithClampedDay, timeForComparison);
         const clampedDate = clamp(date, min, max);
         const segments = dateToSegments(clampedDate);
 

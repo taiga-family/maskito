@@ -246,12 +246,21 @@ describe('Date', () => {
                     .should('have.prop', 'selectionEnd', '05.05'.length);
             });
 
-            it('dd/mm" => 01.05', () => {
+            it('dd/mm: month typed from scratch clamps the day', () => {
                 cy.get('@input')
                     .type('3104')
-                    .should('have.value', '01.05')
-                    .should('have.prop', 'selectionStart', '01.05'.length)
-                    .should('have.prop', 'selectionEnd', '01.05'.length);
+                    .should('have.value', '30.04')
+                    .should('have.prop', 'selectionStart', '30.04'.length)
+                    .should('have.prop', 'selectionEnd', '30.04'.length);
+            });
+
+            it('dd/mm: editing month uses the same clamping rule', () => {
+                cy.get('@input')
+                    .type('3101')
+                    .should('have.value', '31.01')
+                    .type('{leftArrow}')
+                    .type('4')
+                    .should('have.value', '30.04');
             });
         });
 
@@ -297,12 +306,12 @@ describe('Date', () => {
                     .should('have.prop', 'selectionEnd', '09.09'.length);
             });
 
-            it('dd/mm" => 05.01', () => {
+            it('mm/dd: an invalid April day is clamped', () => {
                 cy.get('@input')
                     .type('431')
-                    .should('have.value', '05.01')
-                    .should('have.prop', 'selectionStart', '05.01'.length)
-                    .should('have.prop', 'selectionEnd', '05.01'.length);
+                    .should('have.value', '04.30')
+                    .should('have.prop', 'selectionStart', '04.30'.length)
+                    .should('have.prop', 'selectionEnd', '04.30'.length);
             });
         });
     });
